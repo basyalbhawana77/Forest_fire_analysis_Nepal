@@ -6,6 +6,7 @@ Forest fires pose a growing threat to Nepal's forest ecosystems, rural livelihoo
 ## Research Question
 Where and When are the forest fires must concentrated across Nepal's districts & PAs, how do rainfall and temperature affect fire frequency?
 
+
 ## Data Source
 All raw datasets are stored untouched inside "raw_data/" and processed via reproducible R scripts in "scripts/".
 |Data| Description| Source|
@@ -33,33 +34,34 @@ Each file begins with a 9-line metadata header block (-BEGIN HEADER- to -END HEA
 ## How the Datasets Relate and combine
 **Temporal Join (Climate + Fire Activity):** Both MODIS fire detections and NASA POWER climate observations cover January 2015 through December 2025. After aggregating daily MODIS fire detections by 'year' and 'month' and reshaping the climate files into tidy long format ('year', 'month', 'parameter'), the two datasets are  left_join(climate_monthly, modis_monthly, by =c('year', 'month')) so every monthly climate observation is paired with it's corresponding national fire count and mean Fire Radiative Power.
 **Spatial Join**: Point coordinates(latitude, longitude) in "clean_data/nepal_modis_clean.csv" link spatially to Nepal's 77 district polygons and Protected Area boundaries for district-level and conservation-Zone comparisons.
-
-
-
 ## repository structure
-Forest_fires_analysis_Nepal/
-├── README.md ← you are here
-├── raw_data/ ← original data, never edited
-│ ├── modis_2015_2025_Nepal.csv
-  ├── Nepal_climate_data_2015-2025
-│ └── Western and eastern nepal temp data.csv
-│ └── geo_Boundaries_NPL-ADM2-all.shp
-│ └── protected and conserved area.geojson
-│ └── 
- 
-├── clean_data/ ← output of 1_data_clean.ipynb
-  ├── nepal_modis_clean.csv
-  ├── nepal_fire_climate_clean.csv
-│ 
-| results/
- ├── monthly_fire_summary.csv
- ├── seasonal_fire_pattern.png
- ├── temp_vs_fires.png
-├── figures/ ← plots and tables (coming in later scripts)
-└── scripts/ 
-├── 0_project_setup.ipynb
-└── 1_data_clean.ipynb
-├── 2_eda.ipynb
+# Mapping a Decade of Forest Fires in Nepal: Climate Drivers, Protected Areas, and Carbon Loss (2015–2025)
+
+## Project Description
+
+Forest fires pose a growing threat to Nepal's forest ecosystems, biodiversity, and carbon storage, particularly during the hot, dry pre-monsoon season. This capstone project analyzes the spatial distribution, climatic drivers, and economic costs of forest fires across all 77 districts of Nepal from 2015 to 2025. Using open-access satellite and climate datasets, the study examines where and when fires occur most frequently, evaluates fire activity inside versus outside Protected Areas, and estimates the financial value of carbon lost to burning.
+
+**Research Question:** How do temperature, precipitation, and relative humidity drive spatial and seasonal forest fire patterns across Nepal's 77 districts and Protected Areas (2015–2025), and what is the estimated economic value of the resulting carbon loss?
+
+---
+
+## Repository Structure
+Raw datasets are stored off GitHub in Google Drive to keep the repository lightweight. Cleaned datasets, scripts, and generated outputs are organized into dedicated subfolders:
+nepal_forest_fire_project/
+├── README.md                        # Project overview, data documentation, and reproducibility guide
+├── REPORT.md                        # Data narrative and final capstone story outline
+├── data/
+│   └── processed/                   # Cleaned, analysis-ready CSVs used for EDA and modeling
+│       ├── nepal_modis_clean.csv
+│       └── nepal_fire_climate_clean.csv
+├── outputs/                         # Generated charts, maps, and summary tables
+│   ├── monthly_fire_summary.csv
+│   ├── seasonal_fire_pattern.png
+│   └── temp_vs_fires.png
+└── scripts/                         # Numbered R notebooks in execution order
+    ├── 0_project_setup.ipynb        # Sets up project folders in Google Drive
+    ├── 1_data_clean.ipynb           # Cleans, reshapes, and merges raw fire and climate data
+    └── 2_eda.ipynb                  # Generates summary statistics and exploratory plots
 
 ## How to run the code
 All scripts are Google Colab notebooks written in R. Run them in number order:
@@ -91,7 +93,11 @@ Exported clean_data/nepal_modis_clean.csv and clean_data/nepal_fire_climate_clea
 6. Filtering and Dediplication (filter(), distinct(), mutate()): Retained only presumed vegetation fires (type == 0), removed low-confidence readings (confidence < 30) and missing coordinates, dropped exact coordinate-timestamp duplicates, and parsed acq_date into numeric year and month fields.
 7. Tidy Reshaping (pivot_longer()): converted wide monthly climate columns into a single vertical column, stripped out -999 missing-value sentinel codes and removed diplicate grid-cell rows.
 8. Monthly Aggregation And Join (group_by(), summarise(), left_join(), anti_join()): summarized monthly fire counts and average FRP, joined them to monthly climate averages by year and month, verified completeness with anti_join(), and exported clean outputs to clean_data/.
-## Known Data Issues 7 Cleaning decisions
+## How the Dataset Relate
+Temporal Join (Fire + Climate):
+Both MODIS fire detections and NASA POWER climate observations cover January 2015 through December 2025. After aggregating daily MODIS detections to monthly totals (year, month) and reshaping the climate data into tidy long format (year, month, parameter), the datasets are joined using left_Join
+Spatial Join (Downstream Analysis):Point coordinates (latitude, longitude) in data/processed/nepal_modis_clean.csv will be spatially joined to Nepal's 77 district polygons and Protected Area boundaries using the sf package in R.
+## Known Data Issues & Cleaning decisions
 Zero-fire Months: Because left-join() keeps all year-month climate rows, months with zero recorded forest fires(such as peak monsoon months) retain NA in fire count rather than being dropped.
 Spatial files reserved for analysis stage: District boundaries(geoBoundaries-NPL-ADM2-all) and Protected Area polygons(protected & conserved area.geojson) remain untouched in raw_data/ and will be spatially joined to nepal_modisclean.csv in scripts/2_analysis.ipyn.
 ## Exploratory Data Analysis
