@@ -10,22 +10,24 @@ Where and When are the forest fires must concentrated across Nepal's districts &
 All raw datasets are stored untouched inside "raw_data/" and processed via reproducible R scripts in "scripts/".
 |Data| Description| Source|
 | :---| :---: | ---: |
-|:raw_data/modis_2015_2025_Nepal.csv|:forest fire data for nepal from 2015-2025:|https://firms.modaps.eosdis.nasa.gov/country/:|
-|:raw_data| :Nepal_climate _data_2015-2025.csv:| /https://power.larc.nasa.gov/data-access-viewer/:|
-|:raw_data/geo_Boundaries_NPL-ADM2-all.shp| :nepal administrative boundary shapefile:|https://data.humdata.org/dataset/geoboundaries-admin-boundaries-for-nepal/resource/b7f062a7-4d8f-49fb-bbc2-4dd6fd30771d:|
-|:raw_data/protected and conserved area.geojson|:satellite data for PCAs: |https://data.humdata.org/dataset/unep_wdpca_npl/resource/bcb0ba01-fcbe-4e76-a646-9288276a9e00:|
+|raw_data/modis_2015_2025_Nepal.csv|forest fire data for nepal from 2015-2025:|https://firms.modaps.eosdis.nasa.gov/country/|
+|raw_data| Nepal_climate _data_2015-2025.csv| /https://power.larc.nasa.gov/data-access-viewer/|
+|raw_data/geo_Boundaries_NPL-ADM2-all.shp| nepal administrative boundary shapefile|https://data.humdata.org/dataset/geoboundaries-admin-boundaries-for-nepal/resource/b7f062a7-4d8f-49fb-bbc2-4dd6fd30771d|
+|raw_data/protected and conserved area.geojson|:satellite data for PCAs|https://data.humdata.org/dataset/unep_wdpca_npl/resource/bcb0ba01-fcbe-4e76-a646-9288276a9e00|
 ## Key Variables and Units
-latitude, longitude : decimal degree (WGS84) marking the center of each 1 km * 1 km fire pixel.
-acq_date: Aquisition date (YYY-MM-DD)
-brightness: Brightness temperature of the fire pixel in Kelvin
-frp: Fire Radiative Power in megawatts, measuring fire intensity.
-confidence" Detection confidence percentage,
-type: Inferred hot-spot classification (0 = Presumed vegetation fire, 2 = other static land source, 3 = offshore).
-T2M: Average air temperature at 2 meters above ground in degree celcius
-T2M_MAX: Maximum air temperature at 2 meters above ground in milimeters
-PRECTCORR_SUM: Bias-corrected total precipitation in milimeter
-RH2M: Relative humidity at 2 meters above ground in percent
-LAT, LON: grid-cell center oordinates in decimal degree
+| Variable| Description| Unit/Format|
+| :---| :---: | ---:|
+| latitude, longitude|  marking the center of each 1 km * 1 km fire pixel |decimal degree (WGS84) |
+| acq_date | Aquisition date | (YYY-MM-DD)|
+|brightness| Brightness temperature of the fire pixel | Kelvin |
+|(frp) Fire Radiative Power| measuring fire intensity | megawatts |
+|confidence| Detection confidence percentage|
+|type | Inferred hot-spot classification | (0 = Presumed vegetation fire, 2 = other static land source, 3 = offshore)|
+|T2M| Average air temperature at 2 meters above ground | degree celcius|
+| T2M_MAX | Maximum air temperature at 2 meters above ground | milimeters|
+| PRECTCORR_SUM | Bias-corrected total precipitation | milimeter |
+| RH2M | Relative humidity at 2 meters above ground | percent |
+| LAT, LON | grid-cell center oordinates | decimal degree|
 ## Issues Discovered: 
 Each file begins with a 9-line metadata header block (-BEGIN HEADER- to -END HEADER-), stores months in wide horizontal columns (JAN–DEC) alongside an annual summary column (ANN), and encodes missing observations as -999.
 ## How the Datasets Relate and combine
