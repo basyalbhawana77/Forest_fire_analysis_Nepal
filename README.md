@@ -34,9 +34,6 @@ Each file begins with a 9-line metadata header block (-BEGIN HEADER- to -END HEA
 ## How the Datasets Relate and combine
 **Temporal Join (Climate + Fire Activity):** Both MODIS fire detections and NASA POWER climate observations cover January 2015 through December 2025. After aggregating daily MODIS fire detections by 'year' and 'month' and reshaping the climate files into tidy long format ('year', 'month', 'parameter'), the two datasets are  left_join(climate_monthly, modis_monthly, by =c('year', 'month')) so every monthly climate observation is paired with it's corresponding national fire count and mean Fire Radiative Power.
 **Spatial Join**: Point coordinates(latitude, longitude) in "clean_data/nepal_modis_clean.csv" link spatially to Nepal's 77 district polygons and Protected Area boundaries for district-level and conservation-Zone comparisons.
-## repository structure
-# Mapping a Decade of Forest Fires in Nepal: Climate Drivers, Protected Areas, and Carbon Loss (2015–2025)
-
 ## Project Description
 
 Forest fires pose a growing threat to Nepal's forest ecosystems, biodiversity, and carbon storage, particularly during the hot, dry pre-monsoon season. This capstone project analyzes the spatial distribution, climatic drivers, and economic costs of forest fires across all 77 districts of Nepal from 2015 to 2025. Using open-access satellite and climate datasets, the study examines where and when fires occur most frequently, evaluates fire activity inside versus outside Protected Areas, and estimates the financial value of carbon lost to burning.
