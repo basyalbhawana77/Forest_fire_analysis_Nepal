@@ -8,11 +8,12 @@ Where and When are the forest fires must concentrated across Nepal's districts &
 
 ## Data Source
 All raw datasets are stored untouched inside "raw_data/" and processed via reproducible R scripts in "scripts/".
-|Data|Description|Source|
-|raw_data/modis_2015_2025_Nepal.csv|forest fire data for nepal from 2015-2025|https://firms.modaps.eosdis.nasa.gov/country/
-|raw_data/Nepal_climate _data_2015-2025.csv/https://power.larc.nasa.gov/data-access-viewer/
-|raw_data/geo_Boundaries_NPL-ADM2-all.shp|nepal administrative boundary shapefile|https://data.humdata.org/dataset/geoboundaries-admin-boundaries-for-nepal/resource/b7f062a7-4d8f-49fb-bbc2-4dd6fd30771d
-|raw_data/protected and conserved area.geojson|satellite data for PCAs|https://data.humdata.org/dataset/unep_wdpca_npl/resource/bcb0ba01-fcbe-4e76-a646-9288276a9e00
+|Data| Description| Source|
+| :---| :---: | ---: |
+|:raw_data/modis_2015_2025_Nepal.csv|:forest fire data for nepal from 2015-2025:|https://firms.modaps.eosdis.nasa.gov/country/:|
+|:raw_data| :Nepal_climate _data_2015-2025.csv:| /https://power.larc.nasa.gov/data-access-viewer/:|
+|:raw_data/geo_Boundaries_NPL-ADM2-all.shp| :nepal administrative boundary shapefile:|https://data.humdata.org/dataset/geoboundaries-admin-boundaries-for-nepal/resource/b7f062a7-4d8f-49fb-bbc2-4dd6fd30771d:|
+|:raw_data/protected and conserved area.geojson|:satellite data for PCAs: |https://data.humdata.org/dataset/unep_wdpca_npl/resource/bcb0ba01-fcbe-4e76-a646-9288276a9e00:|
 ## Key Variables and Units
 latitude, longitude : decimal degree (WGS84) marking the center of each 1 km * 1 km fire pixel.
 acq_date: Aquisition date (YYY-MM-DD)
