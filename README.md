@@ -45,7 +45,7 @@ Forest fires pose a growing threat to Nepal's forest ecosystems, biodiversity, a
 
 Raw datasets are stored off GitHub in Google Drive to keep the repository lightweight. Cleaned datasets, scripts, and generated outputs are organized into dedicated subfolders:
 
-
+```text
 nepal_forest_fire_project/
 ├── README.md                          # Project overview, data documentation, and reproducibility guide
 ├── REPORT.md                          # Data narrative and final capstone story outline
