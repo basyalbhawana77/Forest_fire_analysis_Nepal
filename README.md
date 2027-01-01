@@ -61,6 +61,7 @@ nepal_forest_fire_project/
     ├── 0_project_setup.ipynb          # Sets up project folders in Google Drive
     ├── 1_data_clean.ipynb             # Cleans, reshapes, and merges raw fire and climate data
     └── 2_eda.ipynb                    # Generates summary statistics and exploratory plots
+    
 ## How to run the code
 All scripts are Google Colab notebooks written in R. Run them in number order:
 1. `scripts/0_project_setup.ipynb` creates the project folder and subfolders in
@@ -71,6 +72,7 @@ writes `clean_data/Forest_fire_analysis_Nepal.csv`.
 seasonal_fire_pattern.png, and temp_vs_fires.png to results/.
 Each notebook mounts Google Drive with one Python cell (`drive.mount()`), then
 switches to the R runtime. See the notes at the top of each notebook.
+
 ## Data Cleaning steps (1_data_clean>ipynb)
 1. Reading & Standardizing Raw Tables
 Combined all 11 years MODIS CSV files(2015-2025) into one table and standardized column names to lowercase. Read all 8 regional NASA POWER climate CSVs, skipping the 9-line begin header metadata block (skip = 9). so parameter, year,lat, lon,jan-dec, ANN aligns cleanly across all files.
