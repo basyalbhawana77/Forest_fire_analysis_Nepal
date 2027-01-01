@@ -59,7 +59,8 @@ nepal_forest_fire_project/
 └── scripts/                           # Numbered R notebooks in execution order
     ├── 0_project_setup.ipynb          # Sets up project folders in Google Drive
     ├── 1_data_clean.ipynb             # Cleans, reshapes, and merges raw fire and climate data
-    └── 2_eda.ipynb                    # Generates summary statistics and exploratory plots
+    └── 2_eda.ipynb                    # Generates summary statistics and exploratory plots ```
+    
 ---
     
 ## How to run the code
