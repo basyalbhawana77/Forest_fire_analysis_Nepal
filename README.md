@@ -60,6 +60,26 @@ nepal_forest_fire_project/
     ├── 1_data_clean.ipynb           # Cleans, reshapes, and merges raw fire and climate data
     └── 2_eda.ipynb                  # Generates summary statistics and exploratory plots
 
+## Repository Structure
+
+Raw datasets are stored off GitHub in Google Drive to keep the repository lightweight. Cleaned datasets, scripts, and generated outputs are organized into dedicated subfolders:
+
+```text
+nepal_forest_fire_project/
+├── README.md                          # Project overview, data documentation, and reproducibility guide
+├── REPORT.md                          # Data narrative and final capstone story outline
+├── data/
+│   └── processed/                     # Cleaned, analysis-ready CSVs used for EDA and modeling
+│       ├── nepal_modis_clean.csv
+│       └── nepal_fire_climate_clean.csv
+├── outputs/                           # Generated charts, maps, and summary tables
+│   ├── monthly_fire_summary.csv
+│   ├── seasonal_fire_pattern.png
+│   └── temp_vs_fires.png
+└── scripts/                           # Numbered R notebooks in execution order
+    ├── 0_project_setup.ipynb          # Sets up project folders in Google Drive
+    ├── 1_data_clean.ipynb             # Cleans, reshapes, and merges raw fire and climate data
+    └── 2_eda.ipynb                    # Generates summary statistics and exploratory plots
 ## How to run the code
 All scripts are Google Colab notebooks written in R. Run them in number order:
 1. `scripts/0_project_setup.ipynb` creates the project folder and subfolders in
