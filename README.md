@@ -59,7 +59,8 @@ nepal_forest_fire_project/
 └── scripts/                           # Numbered R notebooks in execution order
     ├── 0_project_setup.ipynb          # Sets up project folders in Google Drive
     ├── 1_data_clean.ipynb             # Cleans, reshapes, and merges raw fire and climate data
-    └── 2_eda.ipynb                    # Generates summary statistics and exploratory plots ```
+    └── 2_eda.ipynb                    # Generates summary statistics and exploratory plots
+```
     
 ---
     
@@ -69,7 +70,7 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 Google Drive.
 2. `scripts/1_data_clean.ipynb` reads both raw files, reshapes and joins them, and
 writes `clean_data/Forest_fire_analysis_Nepal.csv`.
-3. 'scripts/2_eda.ipynb': Reads the clean csvs from clean_data/, computes monthly summary statistics, and exports monthly_fire_summary.csv,
+3. `scripts/2_eda.ipynb`: Reads the clean csvs from clean_data/, computes monthly summary statistics, and exports monthly_fire_summary.csv,
 seasonal_fire_pattern.png, and temp_vs_fires.png to results/.
 Each notebook mounts Google Drive with one Python cell (`drive.mount()`), then
 switches to the R runtime. See the notes at the top of each notebook.
